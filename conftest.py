@@ -1,9 +1,9 @@
 import json
 import os.path
 import pytest
-
 from fixture.application import Application
-
+from uuid import uuid4
+from model.project import Project
 
 def load_config(file):
     project_dir = os.path.dirname(os.path.abspath(__file__))
@@ -48,3 +48,20 @@ def pytest_addoption(parser):
                      default="firefox")
     parser.addoption("--target", action="store",
                      default="target.json")
+
+@pytest.fixture
+def new_project(app):
+    project = Project(
+        name="autotest_" + uuid4().hex[:12],
+        description="Тестовый проект"
+    )
+    projects = app.project.get_project_list()
+    assert all(item.name != project.name for item in projects)
+    return project
+
+
+@pytest.fixture
+def existing_project(app, new_project):
+    app.project.create(new_project)
+    assert new_project in app.project.get_project_list()
+    return new_project
