@@ -221,3 +221,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# PyCharm
+.idea/
+
+# Virtual environments
+.venv/
+.venv312/
+
+# Local configuration
+target.json
