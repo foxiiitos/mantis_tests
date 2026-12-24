@@ -11,17 +11,26 @@ def load_config(file):
     with open(config_file, encoding="utf-8") as f:
         return json.load(f)
 
+@pytest.fixture(scope="session")
+def config(request):
+    settings = load_config(request.config.getoption("--target"))
+
+    james = settings.setdefault("james", {})
+    james.setdefault("host", "127.0.0.1")
+    james.setdefault("port", 4555)
+    james.setdefault("username", "root")
+
+    return settings
 
 @pytest.fixture(scope="session")
-def browser_app(request):
+def application(request, config):
     browser = request.config.getoption("--browser")
-    config = load_config(request.config.getoption("--target"))
+    return Application(browser=browser, config=config)
 
-    application = Application(
-        browser=browser,
-        base_url=config["web"]["base_url"],
-        webadmin=config["webadmin"]
-    )
+
+@pytest.fixture(scope="session")
+def browser_app(request,  application):
+    application.start_browser()
 
     def fin():
         try:
