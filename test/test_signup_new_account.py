@@ -1,7 +1,7 @@
 from secrets import token_hex
 
 
-def test_signup_new_account(application):
+def test_signup_new_account(application, configure_server):
     username = "mantis_signup_qa"
     password = token_hex(12)
 
