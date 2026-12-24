@@ -3,6 +3,9 @@ from selenium.common.exceptions import WebDriverException
 from fixture.james import JamesHelper
 from fixture.session import SessionHelper
 from fixture.project import ProjectHelper
+from fixture.mail import MailHelper
+from fixture.signup import SignupHelper
+
 
 class Application:
 
@@ -12,6 +15,7 @@ class Application:
         self.base_url = config["web"]["base_url"].rstrip("/") + "/"
         self.webadmin = config["webadmin"]
         self.james = JamesHelper(self)
+        self.mail = MailHelper(self)
 
     def start_browser(self):
         if self.browser == "firefox":
@@ -23,6 +27,7 @@ class Application:
 
         self.session = SessionHelper(self)
         self.project = ProjectHelper(self)
+        self.signup = SignupHelper(self)
 
 
     def open_home_page(self):
