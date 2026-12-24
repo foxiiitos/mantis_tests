@@ -5,6 +5,7 @@ from fixture.session import SessionHelper
 from fixture.project import ProjectHelper
 from fixture.mail import MailHelper
 from fixture.signup import SignupHelper
+from fixture.soap import SoapHelper
 
 
 class Application:
@@ -16,6 +17,7 @@ class Application:
         self.webadmin = config["webadmin"]
         self.james = JamesHelper(self)
         self.mail = MailHelper(self)
+        self.soap = SoapHelper(self)
 
     def start_browser(self):
         if self.browser == "firefox":

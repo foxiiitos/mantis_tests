@@ -68,15 +68,20 @@ def new_project(app):
         name="autotest_" + uuid4().hex[:12],
         description="Тестовый проект"
     )
-    projects = app.project.get_project_list()
+
+    projects = app.soap.get_project_list()
+
     assert all(item.name != project.name for item in projects)
+
     return project
 
 
 @pytest.fixture
 def existing_project(app, new_project):
     app.project.create(new_project)
-    assert new_project in app.project.get_project_list()
+
+    assert new_project in app.soap.get_project_list()
+
     return new_project
 
 

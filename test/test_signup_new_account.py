@@ -21,15 +21,5 @@ def test_signup_new_account(browser_app, configure_server):
     # Регистрируем пользователя в Mantis
     app.signup.new_user(username, email, password)
 
-    # Выходим из системы после подтверждения регистрации
-    app.open_home_page()
-    app.session.ensure_logout()
-
-    # Авторизуемся под новым пользователем
-    app.session.login(username, password)
-
-    # Проверяем успешную авторизацию
-    assert app.session.is_logged_in_as(username)
-
-    # Выходим из системы
-    app.session.logout()
+    # Проверяем возможность авторизации через SOAP
+    assert app.soap.can_login(username, password)
